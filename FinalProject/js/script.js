@@ -7,7 +7,7 @@
 
 "use strict";
 
-let screen = "songs";
+let screen = "game";
 let bgSvg;
 let customFont;
 let songImg1;
@@ -16,8 +16,14 @@ let songImg3;
 
 let songs = [];
 let currentSong = null;
-
 let glowAmount;
+
+// NOTE FALLING LOGIC 
+let notes = [];
+let travelTime = 1.5;
+let score = 0;
+let hits = 0;
+let misses = 0;
 
 let arrowImg;
 let cursorImg;
@@ -42,6 +48,7 @@ async function setup() {
       title: "Angel Bite",
       artist: "TXT",
       length: 76,
+      bpm: 130,
       img: await loadImage("../assets/images/songImg1.png"),
       sound: await loadSound("../assets/sounds/angelBite.mp3")
     },
@@ -49,6 +56,7 @@ async function setup() {
       title: "Iconic Heart",
       artist: "Hearts2Hearts",
       length: 90,
+      bpm: 150,
       img: await loadImage("../assets/images/songImg2.png"),
       sound: await loadSound("../assets/sounds/iconicHeart.mp3")
     },
@@ -56,6 +64,7 @@ async function setup() {
       title: "Bad Apple",
       artist: "Alstroemeria Records & ZUN",
       length: 42,
+      bpm: 138,
       img: await loadImage("../assets/images/songImg3.png"),
       sound: await loadSound("../assets/sounds/badApple.mp3")
     }
@@ -130,6 +139,7 @@ function keyPressed() {
 
 
 function drawSongs() {
+  cursor(ARROW);
   push();
   rectMode(CENTER);
   noStroke();
@@ -173,10 +183,8 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
     rectWidth += 20;
     rectHeight += 20;
 
-    if (mouseIsPressed && screen !== "game") {
-      currentSong = song;
-      currentSong.sound.play();
-      screen = "game";
+    if (mouseIsPressed && screen === "songs") {
+      startSong(song);
     }
   }
 
@@ -189,7 +197,7 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
   text(song.title, x, y - rectHeight / 2 + 50);
 
   textSize(20);
-  text(`by ${song.artist}\nLength: ${song.length} seconds`, x, y - rectHeight / 2 + 450);
+  text("by " + song.artist + "\nLength: " + song.length + " seconds", x, y - rectHeight / 2 + 450);
 
   song.img.resize(300, 0);
   image(song.img, x - 150, y - rectHeight / 2 + 100);
@@ -198,6 +206,40 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
 }
 
 
+function startSong(song) {
+  currentSong = song;
+  score = 0;
+  hits = 0;
+  misses = 0;
+
+  let duration = currentSong.length;
+  generateBeat(bpm, songDuration);
+
+  currentSong.sound.play();
+  screen = "game";
+}
+
+
+function generateBeat(bpm, songDuration) {
+  notes = [];
+  let beatInterval = 60 / bpm;
+
+  for (let beatTime = 0; beatTime < songDuration; beatTime += beatInterval) {
+    notes.push({
+      time: beatTime,
+      lane: floor(random(4)), // random lane between 0 and 3
+      judged: false
+    })
+  }
+}
+
+
+function getLaneLayout() {
+  let laneWidth = min(155, width * 0.2);
+  let startX = (width - laneWidth * 4) / 2;
+  let topY = 40;
+  let hitY = height - 115;
+}
 
 
 
@@ -207,18 +249,17 @@ function drawGame() {
   noCursor();
   drawLanes();
   drawGameInfo();
-  drawNotes();
 
+  if (screen === "game" && key === 'Escape') { // ESC key
+    currentSong.sound.stop();
+    screen = "songs";
+  }
 }
 
 
 function drawLanes() {
 
-  let laneWidth = min(155, width * 0.2);
-  let startX = (width - laneWidth * 4) / 2;
-  let topY = 40;
-  let hitY = height - 115;
-
+  getLaneLayout();
   push();
   //draw the 4 lanes using for loop
   for (let i = 0; i < 4; i++) {
@@ -267,19 +308,17 @@ function drawButton(x, y, w, h, label) {
 
 
 function drawGameInfo() {
-  textAlign(LEFT, CENTER);
+  textAlign(LEFT, TOP);
   textSize(20);
   textStyle(BOLD);
 
   if (currentSong) {
     fill('white');
-    text("Now Playing: " + currentSong.title, 40, 40);
+    text("NOW PLAYING: " + currentSong.title.toUpperCase() + "\nPress ESC to return to song selection", 40, 40);
 
   }
 
 }
-
-
 
 
 function drawNotes() {
