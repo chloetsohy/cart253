@@ -7,7 +7,7 @@
 
 "use strict";
 
-let screen = "game";
+let screen = "menu";
 let bgSvg;
 let customFont;
 let songImg1;
@@ -112,7 +112,7 @@ function drawMenu() {
   textSize(70);
   textStyle(BOLD);
   textAlign(CENTER, CENTER);
-  text("Welcome to Cozy Notes", width / 2, height / 2 - 310);
+  text("Welcome to Midnight Beat", width / 2, height / 2 - 310);
 
 
   if (frameCount % 60 < 40) {
@@ -208,12 +208,15 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
 
 function startSong(song) {
   currentSong = song;
-  score = 0;
-  hits = 0;
-  misses = 0;
+  score = {
+    perfect: 0,
+    good: 0,
+    okay: 0,
+    misses: 0
+  }
 
   let duration = currentSong.length;
-  generateBeat(bpm, songDuration);
+  generateBeat(song.bpm, song.length);
 
   currentSong.sound.play();
   screen = "game";
@@ -331,6 +334,9 @@ function drawGameInfo() {
 }
 
 
+
+
+//------- NOTE GENERATION
 function drawNotes() {
   let currentTime = currentSong.sound.currentTime();
   let layout = getLaneLayout();
@@ -344,7 +350,147 @@ function drawNotes() {
       continue;
     }
 
+    let timeUntilHit = note.time - currentTime;
 
+    if (timeUntilHit < -0.2) {
+      note.judged = true;
+      misses++;
+      continue;
+    }
+
+    // drawing from top to the y position of the hit line
+    let y = layout.hitY - (timeUntilHit / travelTime) * layout.hitY;
+
+    if (y < layout.topY || y > layout.hitY + 20) {
+      continue;
+    }
+
+    // drawing the x position by getting start and adding lanewidth + the lane num
+    let x = layout.startX + note.lane * layout.laneWidth;
+
+
+    let noteWidth = layout.laneWidth - 20;
+
+    let noteHeight = 22 + note.intensity + 8;
+    let pulse = sin(frameCount * 0.2) * 3;
+    noteHeight += pulse;
+
+    rect(x + 10, y - noteHeight / 2, noteWidth, noteHeight, 5);
+  }
+
+}
+
+function keyPressed() {
+  if (screen !== "game") {
+    return;
+  }
+
+
+  let pressedKey = key.toUpperCase();
+  let laneIndex = keys.indexOf(pressedKey);
+
+  if (lane === -1) {
+    return
+  }
+
+  hitNote(lane);
+}
+
+
+function hitNote(lane) {
+
+  let closestNote = null; // storing note closest to the hit line
+  let smallDiff = 999999;
+
+  for (let i = 0; i < notes.length; i++) {
+    let note = notes[i];
+
+    if (note.judged && note.lane === lane) {
+      let diff = abs(note.time - currentSong.sound.currentTime());
+
+      // update the closest note if the diff is smaller than the previous one
+      if (diff < smallDiff) {
+        smallDiff = diff;
+        closestNote = note;
+      }
+    }
+  }
+
+  // if closest note is found u pass it to register what the judgement is
+  if (closestNote !== null) {
+    if (smallDiff <= perfectWindow) {
+      registerHit(closestNote, "perfect");
+    } else if (smallDiff <= goodWindow) {
+      registerHit(closestNote, "good");
+    } else if (smallDiff <= okayWindow) {
+      registerHit(closestNote, "okay");
+    }
+  }
+
+
+}
+
+
+
+function registerHit(note, judgement) {
+  note.judged = true;
+  note.hit = true;
+
+  score[judgement]++;
+  combo++;
+
+  feedback = judgement.toUpperCase();
+
+  feedbackTimer = 30; // show feedback for 30 frames
+
+
+}
+
+
+function updateMisses() {
+  for (let note of notes) {
+    if (note.judged) {
+      continue;
+    }
+
+    if (currentSongTime > note.time + missWindow) {
+      note.judged = true;
+      score.misses++;
+    }
+
+    combo = 0;
+    feedback = "MISS";
+    feedbackTimer = 30; // show feedback for 30 frames
+  }
+
+}
+
+
+function drawFeedback() {
+  if (feedbackTimer > 0) {
+    textAlign(CENTER, CENTER);
+
+    textStyle(BOLD);
+    textSize(30);
+
+    let colour = 'white';
+
+    if (feedback === "PERFECT")
+      colour = "#FFD166";
+
+    if (feedback === "GOOD")
+      colour = "#FFD166";
+
+    if (feedback === "OKAY")
+      colour = "#FFD166";
+
+    if (feedback === "MISS")
+      colour = "#EF476F";
+
+    fill(colour);
+    text(feedback, width / 2, height / 2 - 40);
+
+    feedbackTimer--;
   }
 
 }
