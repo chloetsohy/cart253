@@ -239,16 +239,26 @@ function getLaneLayout() {
   let startX = (width - laneWidth * 4) / 2;
   let topY = 40;
   let hitY = height - 115;
+
+  return { laneWidth, startX, topY, hitY };
 }
 
 
 
 //----- GAME FUNCTION
 function drawGame() {
+  if (!currentSong) {
+    return;
+  }
 
   noCursor();
   drawLanes();
+  drawNotes();
   drawGameInfo();
+
+  if (!currentSong.sound.isPlaying()) {
+    screen = "results";
+  }
 
   if (screen === "game" && key === 'Escape') { // ESC key
     currentSong.sound.stop();
@@ -259,23 +269,23 @@ function drawGame() {
 
 function drawLanes() {
 
-  getLaneLayout();
+  let layout = getLaneLayout();
   push();
   //draw the 4 lanes using for loop
   for (let i = 0; i < 4; i++) {
-    let x = startX + i * laneWidth;
+    let x = layout.startX + i * layout.laneWidth;
 
     fill(0, 150);
     stroke(255, 153);
     strokeWeight(2);
-    rect(x + 3, topY, laneWidth - 6, hitY - topY + 20, 10);
+    rect(x + 3, layout.topY, layout.laneWidth - 6, layout.hitY - layout.topY + 20, 10);
 
     // hit line
     stroke(255);
     strokeWeight(3);
-    line(x + 8, hitY, x + laneWidth - 8, hitY);
+    line(x + 8, layout.hitY, x + layout.laneWidth - 8, layout.hitY);
 
-    drawButton(x + laneWidth / 2, hitY + 52, laneWidth - 20, 50, keys[i]);
+    drawButton(x + layout.laneWidth / 2, layout.hitY + 52, layout.laneWidth - 20, 50, keys[i]);
   }
 
   pop();
@@ -322,7 +332,19 @@ function drawGameInfo() {
 
 
 function drawNotes() {
+  let currentTime = currentSong.sound.currentTime();
+  let layout = getLaneLayout();
+
+  push();
+  noStroke();
+  fill('white');
+
+  for (let note of notes) {
+    if (note.judged) {
+      continue;
+    }
 
 
+  }
 
 }
