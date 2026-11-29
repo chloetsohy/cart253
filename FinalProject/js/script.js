@@ -21,9 +21,25 @@ let glowAmount;
 // NOTE FALLING LOGIC 
 let notes = [];
 let travelTime = 1.5;
-let score = 0;
 let hits = 0;
 let misses = 0;
+
+
+let score = {
+  perfect: 0,
+  good: 0,
+  okay: 0,
+  misses: 0
+}
+
+let combo = 0;
+let feedback = "";
+let feedbackTimer = 0;
+
+const perfectWindow = 0.08;
+const goodWindow = 0.15;
+const okayWindow = 0.22;
+const missWindow = 0.25;
 
 let arrowImg;
 let cursorImg;
@@ -131,11 +147,6 @@ function drawMenu() {
 
 }
 
-function keyPressed() {
-  if (screen === "menu" && keyCode === "ENTER") {
-    screen = "songs";
-  }
-}
 
 
 function drawSongs() {
@@ -256,10 +267,12 @@ function drawGame() {
 
   noCursor();
   drawLanes();
+  updateMisses();
   drawNotes();
+  drawFeedback();
   drawGameInfo();
 
-  if (!currentSong.sound.isPlaying()) {
+  if (currentSong.sound.isPlaying() >= currentSong.length) {
     screen = "results";
   }
 
@@ -352,11 +365,6 @@ function drawNotes() {
 
     let timeUntilHit = note.time - currentTime;
 
-    if (timeUntilHit < -0.2) {
-      note.judged = true;
-      misses++;
-      continue;
-    }
 
     // drawing from top to the y position of the hit line
     let y = layout.hitY - (timeUntilHit / travelTime) * layout.hitY;
@@ -371,23 +379,29 @@ function drawNotes() {
 
     let noteWidth = layout.laneWidth - 20;
 
-    let noteHeight = 22 + note.intensity + 8;
-    let pulse = sin(frameCount * 0.2) * 3;
-    noteHeight += pulse;
+    let noteHeight = 25 + sin(frameCount * 0.2) * 3;
 
     rect(x + 10, y - noteHeight / 2, noteWidth, noteHeight, 5);
   }
 
+  pop();
+
 }
 
 function keyPressed() {
+
+  if (screen === "menu" && keyCode === "ENTER") {
+    screen = "songs";
+  }
+
+
   if (screen !== "game") {
     return;
   }
 
 
   let pressedKey = key.toUpperCase();
-  let laneIndex = keys.indexOf(pressedKey);
+  let lane = keys.indexOf(pressedKey);
 
   if (lane === -1) {
     return
@@ -405,7 +419,7 @@ function hitNote(lane) {
   for (let i = 0; i < notes.length; i++) {
     let note = notes[i];
 
-    if (note.judged && note.lane === lane) {
+    if (!note.judged && note.lane === lane) {
       let diff = abs(note.time - currentSong.sound.currentTime());
 
       // update the closest note if the diff is smaller than the previous one
@@ -453,14 +467,15 @@ function updateMisses() {
       continue;
     }
 
-    if (currentSongTime > note.time + missWindow) {
+    let currentTime = currentSong.sound.currentTime();
+    if (currentTime > note.time + missWindow) {
       note.judged = true;
       score.misses++;
+      combo = 0;
+      feedback = "MISS";
+      feedbackTimer = 30; // show feedback for 30 frames
     }
 
-    combo = 0;
-    feedback = "MISS";
-    feedbackTimer = 30; // show feedback for 30 frames
   }
 
 }
@@ -493,4 +508,8 @@ function drawFeedback() {
     feedbackTimer--;
   }
 
+}
+
+
+function drawResults() {
 }
