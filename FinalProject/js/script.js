@@ -7,13 +7,14 @@
 
 "use strict";
 
-let screen = "menu";
+let screen = "songs";
 let bgSvg;
 let customFont;
 let songImg1;
 let songImg2;
 let songImg3;
 
+let songStartTime = 0;
 let songs = [];
 let currentSong = null;
 let glowAmount;
@@ -55,8 +56,8 @@ async function setup() {
 
   createCanvas(windowWidth, windowHeight);
 
-  bgSvg = await loadImage("../assets/images/background.png");
-  customFont = await loadFont("../assets/Minecraft.ttf");
+  bgSvg = await loadImage("/assets/images/background.png");
+  customFont = await loadFont("/assets/Minecraft.ttf");
 
   // load songs and images into array
   songs = [
@@ -65,24 +66,24 @@ async function setup() {
       artist: "TXT",
       length: 76,
       bpm: 130,
-      img: await loadImage("../assets/images/songImg1.png"),
-      sound: await loadSound("../assets/sounds/angelBite.mp3")
+      img: await loadImage("/assets/images/songImg1.png"),
+      sound: await loadSound("/assets/sounds/angelBite.mp3")
     },
     {
       title: "Iconic Heart",
       artist: "Hearts2Hearts",
       length: 90,
       bpm: 150,
-      img: await loadImage("../assets/images/songImg2.png"),
-      sound: await loadSound("../assets/sounds/iconicHeart.mp3")
+      img: await loadImage("/assets/images/songImg2.png"),
+      sound: await loadSound("/assets/sounds/iconicHeart.mp3")
     },
     {
       title: "Bad Apple",
       artist: "Alstroemeria Records & ZUN",
       length: 42,
       bpm: 138,
-      img: await loadImage("../assets/images/songImg3.png"),
-      sound: await loadSound("../assets/sounds/badApple.mp3")
+      img: await loadImage("/assets/images/songImg3.png"),
+      sound: await loadSound("/assets/sounds/badApple.mp3")
     }
   ];
 
@@ -216,6 +217,9 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
 
 }
 
+function songTime() {
+  return getAudioContext().currentTime - songStartTime;
+}
 
 function startSong(song) {
   currentSong = song;
@@ -272,7 +276,7 @@ function drawGame() {
   drawFeedback();
   drawGameInfo();
 
-  if (currentSong.sound.isPlaying() >= currentSong.length) {
+  if (songTime() >= currentSong.length) {
     screen = "results";
   }
 
@@ -280,6 +284,7 @@ function drawGame() {
     currentSong.sound.stop();
     screen = "songs";
   }
+
 }
 
 
@@ -351,7 +356,7 @@ function drawGameInfo() {
 
 //------- NOTE GENERATION
 function drawNotes() {
-  let currentTime = currentSong.sound.currentTime();
+  let currentTime = songTime();
   let layout = getLaneLayout();
 
   push();
@@ -420,7 +425,7 @@ function hitNote(lane) {
     let note = notes[i];
 
     if (!note.judged && note.lane === lane) {
-      let diff = abs(note.time - currentSong.sound.currentTime());
+      let diff = abs(note.time - songTime());
 
       // update the closest note if the diff is smaller than the previous one
       if (diff < smallDiff) {
@@ -467,7 +472,7 @@ function updateMisses() {
       continue;
     }
 
-    let currentTime = currentSong.sound.currentTime();
+    let currentTime = songTime();
     if (currentTime > note.time + missWindow) {
       note.judged = true;
       score.misses++;
@@ -491,10 +496,10 @@ function drawFeedback() {
     let colour = 'white';
 
     if (feedback === "PERFECT")
-      colour = "#FFD166";
+      colour = "#77e371";
 
     if (feedback === "GOOD")
-      colour = "#FFD166";
+      colour = "#7c93de";
 
     if (feedback === "OKAY")
       colour = "#FFD166";
@@ -503,7 +508,7 @@ function drawFeedback() {
       colour = "#EF476F";
 
     fill(colour);
-    text(feedback, width / 2, height / 2 - 40);
+    text(feedback, width / 2, height / 2);
 
     feedbackTimer--;
   }
@@ -512,4 +517,15 @@ function drawFeedback() {
 
 
 function drawResults() {
+
+  textAlign(CENTER, CENTER);
+  fill('white');
+  textFont(customFont);
+  textSize(70);
+  textStyle(BOLD);
+  text("RESULTS", width / 2, height / 2 - 300);
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
 }
