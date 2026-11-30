@@ -275,6 +275,7 @@ function drawGame() {
   drawNotes();
   drawFeedback();
   drawGameInfo();
+  drawBar();
 
   if (songTime() >= currentSong.length) {
     screen = "results";
@@ -339,6 +340,7 @@ function drawButton(x, y, w, h, label) {
 
 
 function drawGameInfo() {
+  push();
   textAlign(LEFT, TOP);
   textSize(20);
   textStyle(BOLD);
@@ -346,8 +348,18 @@ function drawGameInfo() {
   if (currentSong) {
     fill('white');
     text("NOW PLAYING: " + currentSong.title.toUpperCase() + "\nPress ESC to return to song selection", 40, 40);
-
   }
+
+  pop();
+
+
+  push();
+  textAlign(RIGHT, TOP);
+  textSize(20);
+  textStyle(BOLD);
+  fill('white');
+  text("COMBO: " + combo, width - 40, 40);
+  pop();
 
 }
 
@@ -513,6 +525,24 @@ function drawFeedback() {
     feedbackTimer--;
   }
 
+}
+
+function drawBar() {
+  noStroke();
+  rectMode(CORNER);
+  let barWidth = width * 0.982;
+  let barHeight = 10;
+  let barX = (width - barWidth) / 2;
+  let barY = 13;
+
+  fill(0, 150);
+  rect(barX, barY, barWidth, barHeight);
+
+  if (currentSong) {
+    let progress = songTime() / currentSong.length;
+    fill(255);
+    rect(barX, barY, progress * barWidth, barHeight);
+  }
 }
 
 
