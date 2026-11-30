@@ -18,7 +18,7 @@ This website provides documentation of my prototyping work in CART 253. It featu
 ## My Final Project: Midnight Beats
 ![My Final Project: Midnight Beats](images/finalProject.png)
 
-Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. Click here to play: (https://chloetsohy.github.io/cart253/finalProject/)
+Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. Click here to play: ![final project](https://chloetsohy.github.io/cart253/finalProject/)
 
 
 ## Instruction Prototypes
