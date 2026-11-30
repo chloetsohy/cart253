@@ -60,8 +60,8 @@ async function setup() {
 
   createCanvas(windowWidth, windowHeight);
 
-  bgSvg = await loadImage("/assets/images/background.png");
-  customFont = await loadFont("/assets/Minecraft.ttf");
+  bgSvg = await loadImage("assets/images/background.png");
+  customFont = await loadFont("assets/Minecraft.ttf");
 
   // load songs and images into array
   songs = [
@@ -70,24 +70,24 @@ async function setup() {
       artist: "TXT",
       length: 76,
       bpm: 130,
-      img: await loadImage("/assets/images/songImg1.png"),
-      sound: await loadSound("/assets/sounds/angelBite.mp3")
+      img: await loadImage("assets/images/songImg1.png"),
+      sound: await loadSound("assets/sounds/angelBite.mp3")
     },
     {
       title: "Iconic Heart",
       artist: "Hearts2Hearts",
       length: 90,
       bpm: 150,
-      img: await loadImage("/assets/images/songImg2.png"),
-      sound: await loadSound("/assets/sounds/iconicHeart.mp3")
+      img: await loadImage("assets/images/songImg2.png"),
+      sound: await loadSound("assets/sounds/iconicHeart.mp3")
     },
     {
       title: "Bad Apple",
       artist: "Alstroemeria Records & ZUN",
       length: 42,
       bpm: 276, // 138 original
-      img: await loadImage("/assets/images/songImg3.png"),
-      sound: await loadSound("/assets/sounds/badApple.mp3")
+      img: await loadImage("assets/images/songImg3.png"),
+      sound: await loadSound("assets/sounds/badApple.mp3")
     }
   ];
 
