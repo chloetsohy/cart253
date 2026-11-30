@@ -20,7 +20,7 @@ This website provides documentation of my prototyping work in CART 253. It featu
 
 Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
 
-* [Click here to play](https://chloetsohy.github.io/cart253/finalProject/)
+* [Click here to play](https://chloetsohy.github.io/cart253/FinalProject/)
 
 
 ## Instruction Prototypes
