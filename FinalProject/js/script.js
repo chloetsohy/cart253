@@ -7,7 +7,7 @@
 
 "use strict";
 
-let screen = "menu";
+let screen = "results";
 let bgSvg;
 let customFont;
 let songImg1;
@@ -582,10 +582,10 @@ function drawResults() {
 
   if (frameCount % 60 < 40) {
     textSize(25);
-    text("Press any key to return to menu...", width / 2, height / 2 + 170);
+    text("Click anywhere to return to menu...", width / 2, height / 2 + 170);
   }
 
-  if (keyIsPressed) {
+  if (mouseIsPressed) {
     screen = "menu";
   }
   pop();
