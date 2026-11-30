@@ -185,7 +185,7 @@ function drawSongs() {
   textStyle(BOLD);
   textAlign(CENTER, CENTER);
   fill('white');
-  text("Select a song to play:", width / 2, height / 2 - 330);
+  text("Select a song to play:", width / 2, height / 2 - 340);
 
 
   for (let i = 0; i < songs.length; i++) {
