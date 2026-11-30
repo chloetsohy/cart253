@@ -1,13 +1,16 @@
 /**
  * Rhythm Game
  * Chloe Tso
- * 
- * Rhythm game description.
+ * Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
  */
 
 "use strict";
 
-let screen = "results";
+
+/**
+ * -----VARIABLE DECLARATIONS
+ */
+let screen = "menu";
 let bgSvg;
 let customFont;
 let songImg1;
@@ -39,6 +42,8 @@ let combo = 0;
 let feedback = "";
 let feedbackTimer = 0;
 
+
+// JUDGEMENT WINDOWS
 const perfectWindow = 0.08;
 const goodWindow = 0.15;
 const okayWindow = 0.22;
@@ -63,7 +68,7 @@ async function setup() {
   bgSvg = await loadImage("assets/images/background.png");
   customFont = await loadFont("assets/Minecraft.ttf");
 
-  // load songs and images into array
+  // load songs and images into array, contains all information for respective songs
   songs = [
     {
       title: "Angel Bite",
@@ -96,11 +101,12 @@ async function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draw function uses conditionals to detect which state the game is currently in and calls that function to draw the screen
 */
 function draw() {
   background('#ffffff');
 
+  // loads the image as background
   image(bgSvg, 0, 0, width, height);
 
   if (screen === "menu") {
@@ -120,22 +126,32 @@ function draw() {
   }
 }
 
+
+
+// window resize to fit the screen size
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
+
+
+/**
+ * -----DRAW MENU FUNCTION
+ */
 function drawMenu() {
 
   push();
   fill('white');
 
+
+  // WELCOME TEXT
   textFont(customFont);
   textSize(70);
   textStyle(BOLD);
   textAlign(CENTER, CENTER);
   text("Welcome to Midnight Beat", width / 2, height / 2 - 310);
 
-
+  // using modulus to detect the frame count and make the text blink
   if (frameCount % 60 < 40) {
     textStyle(NORMAL);
     textSize(25);
@@ -153,7 +169,9 @@ function drawMenu() {
 }
 
 
-
+/**
+ * -----DRAW SONGS FUNCTION
+ */
 function drawSongs() {
   cursor(ARROW);
   push();
@@ -590,8 +608,3 @@ function drawResults() {
   }
   pop();
 }
-
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-}
-
