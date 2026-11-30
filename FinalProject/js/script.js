@@ -202,13 +202,17 @@ function drawSongs() {
 
 
 
-
+/**
+ * -----DRAWS THE RECTANGLE CONTAINING EACH SONG CHOICE
+ * by simply passing functions i don't have to manually repeat the steps for drawing the song information 3 times
+ */
 function drawRect(x, y, rectWidth, rectHeight, radius, song) {
   push();
   rectMode(CENTER);
   noStroke();
   fill(255, 100);
 
+  // hovering to change cursor to hand
   let hovering = mouseX > x - rectWidth / 2 && mouseX < x + rectWidth / 2 &&
     mouseY > y - rectHeight / 2 && mouseY < y + rectHeight / 2;
 
@@ -221,9 +225,11 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
       startSong(song);
     }
   }
-
+  // draws the shadowed box containing the songs
   rect(x, y, rectWidth, rectHeight, radius);
 
+
+  // song informations
   fill(255);
   textFont(customFont);
   textAlign(CENTER, CENTER);
@@ -231,6 +237,7 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
   text(song.title, x, y - rectHeight / 2 + 50);
 
   textSize(20);
+  // gets artist/length information by calling the current song and accessing its respective varibles in the array
   text("by " + song.artist + "\nLength: " + song.length + " seconds", x, y - rectHeight / 2 + 450);
 
   song.img.resize(300, 0);
@@ -239,10 +246,20 @@ function drawRect(x, y, rectWidth, rectHeight, radius, song) {
 
 }
 
+
+/**
+ * -----SONG TIME FUNCTION, accesses the web audio context and gets how much longer the audio has 
+ */
 function songTime() {
   return getAudioContext().currentTime - songStartTime;
 }
 
+
+
+/**
+ * -----PASSES SONG INTO THE START SONG FUNCTION
+ * it tracks all the judgements, and calling the generating beat function. It is also responsible for changing the screen state and songstarted boolean
+ */
 function startSong(song) {
   currentSong = song;
   score = {
@@ -252,6 +269,7 @@ function startSong(song) {
     misses: 0
   }
 
+  // pass it to generate beat for the generation based on bpm and song duration
   let duration = currentSong.length;
   generateBeat(song.bpm, song.length);
 
@@ -264,9 +282,10 @@ function startSong(song) {
 
 function generateBeat(bpm, songDuration) {
   notes = [];
-  let beatInterval = 60 / bpm;
+  let beatInterval = 60 / bpm;// divided by a minute
   let beatDelay = 1;
 
+  // set to start notes after the first few second delay
   for (let beatTime = beatDelay; beatTime < songDuration; beatTime += beatInterval) {
     notes.push({
       time: beatTime,
@@ -290,18 +309,20 @@ function getLaneLayout() {
 
 //----- GAME FUNCTION
 function drawGame() {
-  if (!currentSong) {
+  if (!currentSong) { // conditional check
     return;
   }
 
   noCursor();
 
+  // playing song if meets conditions
   if (!songStarted && songTime() >= 0) {
     currentSong.sound.play();
     songStarted = true;
   }
 
 
+  // caling other functions to draw the judgements, text and lanes
   drawLanes();
   updateMisses();
   drawNotes();
@@ -313,6 +334,7 @@ function drawGame() {
     screen = "results";
   }
 
+  // escape key back to song selection
   if (screen === "game" && key === 'Escape') { // ESC key
     currentSong.sound.stop();
     screen = "songs";
@@ -321,6 +343,10 @@ function drawGame() {
 }
 
 
+
+/**
+ * -----DRAWING LANES FUNCTION
+ **/
 function drawLanes() {
 
   let layout = getLaneLayout();
@@ -329,6 +355,7 @@ function drawLanes() {
   for (let i = 0; i < 4; i++) {
     let x = layout.startX + i * layout.laneWidth;
 
+    // the semi-transparent rectangle behind the lanes
     fill(0, 150);
     stroke(255, 153);
     strokeWeight(2);
@@ -339,6 +366,7 @@ function drawLanes() {
     strokeWeight(3);
     line(x + 8, layout.hitY, x + layout.laneWidth - 8, layout.hitY);
 
+    // insert the keys from index 0-3
     drawButton(x + layout.laneWidth / 2, layout.hitY + 52, layout.laneWidth - 20, 50, keys[i]);
   }
 
@@ -346,6 +374,10 @@ function drawLanes() {
 }
 
 
+/**
+ * -----DRAW BUTTON FUNCTION 
+ * draws the button for the lane and detects if the key is being held down to draw an outline around the box
+ */
 function drawButton(x, y, w, h, label) {
   rectMode(CENTER);
 
@@ -371,6 +403,10 @@ function drawButton(x, y, w, h, label) {
 }
 
 
+/**
+ * -----DRAWS THE GAME INFO FUNCTION
+ * contains the text on top left and top right of the screen, including the current song and combo 
+ */
 function drawGameInfo() {
   push();
   textAlign(LEFT, TOP);
@@ -400,18 +436,20 @@ function drawGameInfo() {
 
 //------- NOTE GENERATION
 function drawNotes() {
-  let currentTime = songTime();
-  let layout = getLaneLayout();
+  let currentTime = songTime(); // get the current time of the song
+  let layout = getLaneLayout(); // get the layout of the lanes
 
   push();
   noStroke();
   fill('white');
 
+  // check if the notes are judged or not, if they are judged, skip to the next note
   for (let note of notes) {
     if (note.judged) {
       continue;
     }
 
+    // calculate the time until the note reaches the hit line
     let timeUntilHit = note.time - currentTime;
 
 
@@ -428,7 +466,8 @@ function drawNotes() {
 
     let noteWidth = layout.laneWidth - 20;
 
-    let noteHeight = 25 + sin(frameCount * 0.2) * 3;
+
+    let noteHeight = 25;
 
     rect(x + 10, y - noteHeight / 2, noteWidth, noteHeight, 5);
   }
@@ -437,6 +476,11 @@ function drawNotes() {
 
 }
 
+
+/**
+ * -----KEY PRESSED FUNCTION
+ * contains starting the audio, conditionals to change screen and seeing if the key pressed is one of the 4 main keys, if it is, it passes the lane to the hitnote function 
+ */
 function keyPressed() {
 
   userStartAudio();
@@ -462,6 +506,11 @@ function keyPressed() {
 }
 
 
+
+/**
+ * -----HIT NOTE FUNCTION
+ * logic for handling a note bit 
+ */
 function hitNote(lane) {
 
   let closestNote = null; // storing note closest to the hit line
@@ -496,7 +545,10 @@ function hitNote(lane) {
 }
 
 
-
+/**
+ * -----REGISTER HIT FUNCTION
+ * if it is a hit, it updates score and combo and shows whcih judgement message it is 
+ */
 function registerHit(note, judgement) {
   note.judged = true;
   note.hit = true;
@@ -512,6 +564,10 @@ function registerHit(note, judgement) {
 }
 
 
+/**
+ * -----UPDATE MISSES FUNCTION
+ * if miss, reset combo and showx miss message 
+ */
 function updateMisses() {
   for (let note of notes) {
     if (note.judged) {
@@ -532,6 +588,10 @@ function updateMisses() {
 }
 
 
+/**
+ * -----FEEDBACK FUNCTION
+ * generates the text colour for the specific feedback mesage 
+ */
 function drawFeedback() {
   if (feedbackTimer > 0) {
     textAlign(CENTER, CENTER);
@@ -561,6 +621,11 @@ function drawFeedback() {
 
 }
 
+
+/**
+ * -----BAR FUNCTION
+ * drawxs the bar on the top of the game screen showing how long users still have left of the song 
+ */
 function drawBar() {
   noStroke();
   rectMode(CORNER);
@@ -580,6 +645,10 @@ function drawBar() {
 }
 
 
+/**
+ * -----RESULTS FUNCTION
+ * drawx the results showing all the judgement scores user got, it then keys if mousepressed to detect going back to the main menu 
+ */
 function drawResults() {
   push();
   rectMode(CENTER);
@@ -598,10 +667,12 @@ function drawResults() {
   textStyle(NORMAL);
   text("PERFECT: " + score.perfect + "\nGOOD: " + score.good + "\nOKAY: " + score.okay + "\nMISSES: " + score.misses, width / 2, height / 2);
 
+  // flashing text like the main menu
   if (frameCount % 60 < 40) {
     textSize(25);
     text("Click anywhere to return to menu...", width / 2, height / 2 + 170);
   }
+
 
   if (mouseIsPressed) {
     screen = "menu";

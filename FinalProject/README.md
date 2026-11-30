@@ -1,8 +1,8 @@
-# TITLE OF PROJECT
+# MIDNIGHT BEATS
 
-AUTHOR NAME
+Chloe Tso
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://chloetsohy.github.io/cart253/FinalProject/)
 
 ## Description
 
