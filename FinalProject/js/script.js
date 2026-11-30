@@ -421,6 +421,8 @@ function drawNotes() {
 
 function keyPressed() {
 
+  userStartAudio();
+
   if (screen === "menu" && keyCode === "ENTER") {
     screen = "songs";
   }
