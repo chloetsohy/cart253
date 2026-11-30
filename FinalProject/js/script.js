@@ -155,7 +155,7 @@ function drawMenu() {
   if (frameCount % 60 < 40) {
     textStyle(NORMAL);
     textSize(25);
-    text("Press any key to start...", width / 2, height / 2 + 370);
+    text("Press any key to start...", width / 2, height / 2 + 380);
   }
 
 
@@ -185,7 +185,7 @@ function drawSongs() {
   textStyle(BOLD);
   textAlign(CENTER, CENTER);
   fill('white');
-  text("Select a song to play:", width / 2, height / 2 - 340);
+  text("Select a song to play:", width / 2, height / 2 - 330);
 
 
   for (let i = 0; i < songs.length; i++) {
