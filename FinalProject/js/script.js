@@ -155,7 +155,7 @@ function drawMenu() {
   if (frameCount % 60 < 40) {
     textStyle(NORMAL);
     textSize(25);
-    text("Press any key to start...", width / 2, height / 2 + 380);
+    text("Press any key to start...", width / 2, height / 2 + 400);
   }
 
 
