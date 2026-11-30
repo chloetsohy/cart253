@@ -7,12 +7,14 @@
 
 "use strict";
 
-let screen = "songs";
+let screen = "menu";
 let bgSvg;
 let customFont;
 let songImg1;
 let songImg2;
 let songImg3;
+
+let songStarted = false;
 
 let songStartTime = 0;
 let songs = [];
@@ -21,7 +23,7 @@ let glowAmount;
 
 // NOTE FALLING LOGIC 
 let notes = [];
-let travelTime = 1.5;
+let travelTime = 1;
 let hits = 0;
 let misses = 0;
 
@@ -41,6 +43,8 @@ const perfectWindow = 0.08;
 const goodWindow = 0.15;
 const okayWindow = 0.22;
 const missWindow = 0.25;
+
+let startDelay = 1;
 
 let arrowImg;
 let cursorImg;
@@ -81,7 +85,7 @@ async function setup() {
       title: "Bad Apple",
       artist: "Alstroemeria Records & ZUN",
       length: 42,
-      bpm: 138,
+      bpm: 276, // 138 original
       img: await loadImage("/assets/images/songImg3.png"),
       sound: await loadSound("/assets/sounds/badApple.mp3")
     }
@@ -233,7 +237,9 @@ function startSong(song) {
   let duration = currentSong.length;
   generateBeat(song.bpm, song.length);
 
-  currentSong.sound.play();
+  songStartTime = getAudioContext().currentTime + startDelay;
+
+  songStarted = false;
   screen = "game";
 }
 
@@ -241,8 +247,9 @@ function startSong(song) {
 function generateBeat(bpm, songDuration) {
   notes = [];
   let beatInterval = 60 / bpm;
+  let beatDelay = 1;
 
-  for (let beatTime = 0; beatTime < songDuration; beatTime += beatInterval) {
+  for (let beatTime = beatDelay; beatTime < songDuration; beatTime += beatInterval) {
     notes.push({
       time: beatTime,
       lane: floor(random(4)), // random lane between 0 and 3
@@ -270,6 +277,13 @@ function drawGame() {
   }
 
   noCursor();
+
+  if (!songStarted && songTime() >= 0) {
+    currentSong.sound.play();
+    songStarted = true;
+  }
+
+
   drawLanes();
   updateMisses();
   drawNotes();
@@ -347,7 +361,7 @@ function drawGameInfo() {
 
   if (currentSong) {
     fill('white');
-    text("NOW PLAYING: " + currentSong.title.toUpperCase() + "\nPress ESC to return to song selection", 40, 40);
+    text("NOW PLAYING: " + currentSong.title.toUpperCase() + "\nPress ESC to return to song selection", 40, 45);
   }
 
   pop();
@@ -358,7 +372,7 @@ function drawGameInfo() {
   textSize(20);
   textStyle(BOLD);
   fill('white');
-  text("COMBO: " + combo, width - 40, 40);
+  text("COMBO: " + combo, width - 40, 45);
   pop();
 
 }
@@ -539,7 +553,7 @@ function drawBar() {
   rect(barX, barY, barWidth, barHeight);
 
   if (currentSong) {
-    let progress = songTime() / currentSong.length;
+    let progress = constrain(songTime() / currentSong.length, 0, 1);
     fill(255);
     rect(barX, barY, progress * barWidth, barHeight);
   }
@@ -547,15 +561,35 @@ function drawBar() {
 
 
 function drawResults() {
+  push();
+  rectMode(CENTER);
+  noStroke();
+  fill(0, 150);
+  rect(width / 2, height / 2, 750, 600, 20);
 
   textAlign(CENTER, CENTER);
   fill('white');
   textFont(customFont);
   textSize(70);
   textStyle(BOLD);
-  text("RESULTS", width / 2, height / 2 - 300);
+  text("RESULTS", width / 2, height / 2 - 170);
+
+  textSize(30);
+  textStyle(NORMAL);
+  text("PERFECT: " + score.perfect + "\nGOOD: " + score.good + "\nOKAY: " + score.okay + "\nMISSES: " + score.misses, width / 2, height / 2);
+
+  if (frameCount % 60 < 40) {
+    textSize(25);
+    text("Press any key to return to menu...", width / 2, height / 2 + 170);
+  }
+
+  if (keyIsPressed) {
+    screen = "menu";
+  }
+  pop();
 }
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
+
