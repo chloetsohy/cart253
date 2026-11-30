@@ -16,7 +16,9 @@ This website provides documentation of my prototyping work in CART 253. It featu
 * [Read my journals](journal.md)
 
 ## My Final Project
-![Final Project] (images/finalProject.png)
+![My Final Project: Midnight Beats](images/finalProject.png)
+
+
 My final Project
 ## Instruction Prototypes
 
