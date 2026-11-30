@@ -15,11 +15,12 @@ This website provides documentation of my prototyping work in CART 253. It featu
 ## My Journal
 * [Read my journals](journal.md)
 
-## My Final Project
+## My Final Project: Midnight Beats
 ![My Final Project: Midnight Beats](images/finalProject.png)
 
+Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. Click here to play: (https://chloetsohy.github.io/cart253/finalProject/)
 
-My final Project
+
 ## Instruction Prototypes
 
 | My Little House | Patterns | Oddness |
