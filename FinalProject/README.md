@@ -10,10 +10,6 @@ Midnight Beats is an interactive rhythm game that detects bpm to generate notes.
 This game was inspired by one of my events prototype, where I initially created an extremely simplified version of a rhythm game. As someone who loves gaming, I wanted to create something related of this sort, hence decided to research into other rhythm game, such as Rhythm Hive and Project Sekai. Doing this research allowed me to thoroughly understand the logic behind the game's screen changes, UI and engine functions. In addition, I realised most desktop rhythm game uses 4 main buttons: usually DFJK. In order to pass individual notes to each lane, I would have to effectively use functions and pass different arguments for different lanes.
 
 
-
-
-description of the project, screenshots, instructions, inspirations, attributions, and anything else that would help someone understand and get excited about your work.
-
 ## Attribution
 
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
