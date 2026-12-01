@@ -5,19 +5,25 @@ Chloe Tso
 [View this project online](https://chloetsohy.github.io/cart253/FinalProject/)
 
 ## Description
+Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from: "Angel Bite", "Iconic Heart" and "Bad Apple!!". Users are first brought into the menu page, then is asked to choose a song out of the 3. Once hte selection is completed, users are directed to the game page. Once the game ends, a result summary displays, showing the user's stats based on perfect, good, okay and misses. 
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+This game was inspired by one of my events prototype, where I initially created an extremely simplified version of a rhythm game. As someone who loves gaming, I wanted to create something related of this sort, hence decided to research into other rhythm game, such as Rhythm Hive and Project Sekai. Doing this research allowed me to thoroughly understand the logic behind the game's screen changes, UI and engine functions. In addition, I realised most desktop rhythm game uses 4 main buttons: usually DFJK. In order to pass individual notes to each lane, I would have to effectively use functions and pass different arguments for different lanes.
+
+
+
+
+description of the project, screenshots, instructions, inspirations, attributions, and anything else that would help someone understand and get excited about your work.
 
 ## Attribution
 
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+> - Images are found and imported from Google
+> - Angel Bite is a song by Tomorrow By Together (link to txt)
+> - Iconic Heart is a song by Hearts2Hearts (link to h2h)
+> - Bad Apple!! is a song. by Alstroemeria Records & ZUN (link)
+
 
 ## License
-
-This bit could include the license you want to apply to your work. For example:
-
-> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+This project is part of Chloe's CART 253 coursework Final Project. 

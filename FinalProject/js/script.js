@@ -1,7 +1,7 @@
 /**
  * Rhythm Game
  * Chloe Tso
- * Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
+ * Rhythm City is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
  */
 
 "use strict";
@@ -452,7 +452,6 @@ function drawNotes() {
     // calculate the time until the note reaches the hit line
     let timeUntilHit = note.time - currentTime;
 
-
     // drawing from top to the y position of the hit line
     let y = layout.hitY - (timeUntilHit / travelTime) * layout.hitY;
 
@@ -462,11 +461,7 @@ function drawNotes() {
 
     // drawing the x position by getting start and adding lanewidth + the lane num
     let x = layout.startX + note.lane * layout.laneWidth;
-
-
     let noteWidth = layout.laneWidth - 20;
-
-
     let noteHeight = 25;
 
     rect(x + 10, y - noteHeight / 2, noteWidth, noteHeight, 5);
@@ -540,8 +535,6 @@ function hitNote(lane) {
       registerHit(closestNote, "okay");
     }
   }
-
-
 }
 
 
