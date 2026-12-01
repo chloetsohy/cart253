@@ -1,7 +1,7 @@
 /**
  * Rhythm Game
  * Chloe Tso
- * Rhythm City is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
+ * Midnight Beats is an interactive rhythm game that detects bpm to generate notes. There are currently 3 songs for users to choose from. 
  */
 
 "use strict";
@@ -149,7 +149,7 @@ function drawMenu() {
   textSize(70);
   textStyle(BOLD);
   textAlign(CENTER, CENTER);
-  text("Welcome to Midnight Beat", width / 2, height / 2 - 310);
+  text("Welcome to Midnight Beats", width / 2, height / 2 - 310);
 
   // using modulus to detect the frame count and make the text blink
   if (frameCount % 60 < 40) {
