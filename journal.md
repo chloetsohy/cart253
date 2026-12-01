@@ -101,3 +101,11 @@ In order to show users that certain song is selected, I made the song box enlarg
 A little busy this week- but managed to complete most of the UI aspects of my rhythm game. On the songs page, it allows users to clearly choose a song out of the 3 provided and leads them to the game page.
 
 I was able to implement it through preload, and am looking to use FFT to detect wavelengths in order to extract exact parts of the audio for note generation.
+
+
+## 30/11/2026 - Reflective Project 3
+During this week, I created the note generation logic for the game screen. Initially I wanted to use the FFT analyse in p5.js that detects audio wavelengths, and I would assign notes based on the frequency. However, I figured out it would be difficult to implement as beats, lyrics and drums can all affect how the wavelengths are detected. While it might be repetitive, I ended up switched to using BPM as the translation from audio to notes as it lead to more accuracy.
+
+Additionally, I constructed the judgement conditionals, with 4 rankings of 'perfect', 'good', 'okay' and 'miss'. Using const and declaring a press window (in seconds), the closer the note is to the hit line, the better your feedback will be. The code first detects which current note is closest to the hit line, then checks the difference between that note and the line. 
+
+I also decided to add a song timer bar, allowing users to see how much longer of the song they have left. Lastly, a result page will be shown at the end, displaying all the judgement hits user has completed. 
